@@ -1,8 +1,8 @@
 // Everything that can be asked for: letters, words and short sentences.
 export const LETTERS = ['m', 'a', 'o', 'p', 't', 'n', 's', 'i', 'f', 'd', 'c', 'b', 'h', 'g', 'e', 'r', 'l', 'u', 'k', 'w', 'j', 'v', 'z', 'x', 'q', 'y'];
 export const FIRST = LETTERS.slice(0, 6);
-// Which recording says each letter's sound. y still needs one, so it stays out of the game until then.
-export const CLIP = { c: ['s_k'], x: ['s_k', 's_s'], q: ['s_k', 's_w'], y: [] };
+// Most letters use s_<letter>. Only shared or combined sounds need overrides.
+export const CLIP = { c: ['s_k'], x: ['s_k', 's_s'], q: ['s_k', 's_w'] };
 export const clipsFor = (ch, last = false) => ch === 'p' && last ? ['s_p_end'] : CLIP[ch] ?? ['s_' + ch];
 
 export const FOLK = {
