@@ -3,6 +3,8 @@ export const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = docume
 export function make(html) { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; }
 export const safe = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const P = {
+  printer: '<path d="M7 8V3h10v5M7 17H4.500A1.500 1.500 0 0 1 3 15.500v-5A2.500 2.500 0 0 1 5.500 8h13a2.500 2.500 0 0 1 2.500 2.500v5a1.500 1.500 0 0 1-1.500 1.500H17"/><path d="M7 14h10v7H7z"/>',
+  send: '<path d="M12 15V3.500M7.500 8 12 3.500 16.500 8M5 13v6.500h14V13"/>',
   speaker: '<path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z" fill="currentColor"/><path d="M15 9q2 3 0 6M17.500 6.500q4 5.500 0 11" />', close: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.500l4.500 5L19 7"/>', back: '<path d="M11 5l-7 7 7 7M4 12h16"/>',
   camera: '<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4z"/><circle cx="12" cy="13" r="3.600"/>', swap: '<path d="M4 9V6h13M14 3l3 3-3 3M20 15v3H7M10 21l-3-3 3-3"/>', photo: '<rect x="3.500" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="M4 17l5-4 3.500 3 3-2.500 4.500 4"/>',
   gear: '<circle cx="12" cy="12" r="3.200"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.200 2.200M16.200 16.200l2.200 2.200M18.400 5.600l-2.200 2.200M7.800 16.200l-2.200 2.200"/>', book: '<path d="M12 6q-4-2.500-8-1.500v13q4-1 8 1.500q4-2.500 8-1.500v-13q-4-1-8 1.500zM12 6v13"/>',

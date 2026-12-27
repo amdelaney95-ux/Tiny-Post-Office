@@ -40,7 +40,7 @@ export function findInk(gray, w, h, opts = {}) {
       }
     }
   }
-  return { mask, contrast: peak > floor ? peak : 0, noise, dark, cut: weak };
+  return { mask, contrast: peak > floor ? peak : 0, clear: peak > floor ? (peak - noise) / floor : 0, noise, dark, cut: weak };
 }
 
 /** Takes the card's faint writing line out: whatever tone a whole row shares is the line, not the pen. */

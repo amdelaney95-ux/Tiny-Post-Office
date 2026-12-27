@@ -6,7 +6,7 @@ A writing game for young children, played on paper. Someone in town asks for a l
 
 ## Before you play
 
-Print the cards: [Tiny-Post-Office-cards.pdf](Tiny-Post-Office-cards.pdf). Page 1 explains how to play, page 2 is the word card and page 3 is the note card for sentences. Write with a dark marker.
+Tap **Print cards** on the title screen, or open [the PDF](Tiny-Post-Office-cards.pdf). Page 1 explains how to play, page 2 is the word card and page 3 is the note card for sentences. Any color of marker works. In dim light, a dark one reads best.
 
 ## Install it
 

@@ -6,6 +6,18 @@ export function toGray(rgba, w, h) {
   for (let i = 0, p = 0; i < g.length; i++, p += 4) g[i] = (rgba[p] * 77 + rgba[p + 1] * 151 + rgba[p + 2] * 28) >> 8;
   return g;
 }
+/**
+ * Pictures that show colored ink as dark. White paper is bright in red, green and blue alike, but yellow ink is dark
+ * in blue, pink is dark in green and sky blue is dark in red. Returns [red, green, blue, darkest of the three], each
+ * measured against the card's own paper, so a warm lamp or a tinted camera doesn't count as ink.
+ */
+export function toInkGrays(rgba, w, h, H, boxes) {
+  const seen = [[], [], []];
+  for (const b of boxes) for (let j = 1; j < 12; j++) for (let i = 1; i < 12; i++) { const [x, y] = at(H, b.x + b.w * i / 12, b.y + b.h * j / 12), X = x | 0, Y = y | 0; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const p = (Y * w + X) * 4; for (let c = 0; c < 3; c++) seen[c].push(rgba[p + c]); }
+  const k = seen.map(v => { v.sort((a, b) => a - b); return 240 / Math.max(40, v[(v.length * .7) | 0] ?? 240); }), out = [0, 1, 2, 3].map(() => new Uint8ClampedArray(w * h));
+  for (let i = 0, p = 0; i < w * h; i++, p += 4) { const r = rgba[p] * k[0], g = rgba[p + 1] * k[1], b = rgba[p + 2] * k[2]; out[0][i] = r; out[1][i] = g; out[2][i] = b; out[3][i] = Math.min(r, g, b); }
+  return out;
+}
 export function shrinkGray(g, w, h, f) {               // whole-number shrink by averaging
   if (f <= 1) return { g, w, h, f: 1 };
   const W = (w / f) | 0, H = (h / f) | 0, out = new Uint8Array(W * H), a = f * f;
@@ -167,7 +179,8 @@ export function findCard(full, searchWidth = 960) {
 }
 
 /** Straightens one box to a grey picture `size` pixels tall, nudged onto its printed outline (paper bends). */
-export function cutBox(full, H, box, line = 0, size = 128) {
+/** from: the picture to copy pixels out of, when it isn't the one used to find the printed outline. */
+export function cutBox(full, H, box, line = 0, size = 128, from = full.g) {
   const { g, w, h } = full, c = snap(full, H, box), pad = 0.065, W = Math.round(size * (box.w - 2 * pad) / (box.h - 2 * pad)) || size, u = pad / box.w, v = pad / box.h, out = new Uint8Array(W * size);
   const ppi = Math.hypot(c[1][0] - c[0][0], c[1][1] - c[0][1]) / box.w, step = ppi * box.h / size, n = step > 1.6 ? 2 : 1; // average when shrinking a lot
   for (let y = 0; y < size; y++) for (let x = 0; x < W; x++) {
@@ -175,7 +188,7 @@ export function cutBox(full, H, box, line = 0, size = 128) {
     for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
       const a = u + (1 - 2 * u) * (x + (i + .5) / n) / W, b = v + (1 - 2 * v) * (y + (j + .5) / n) / size;
       const px = (c[0][0] * (1 - a) + c[1][0] * a) * (1 - b) + (c[3][0] * (1 - a) + c[2][0] * a) * b, py = (c[0][1] * (1 - a) + c[1][1] * a) * (1 - b) + (c[3][1] * (1 - a) + c[2][1] * a) * b;
-      s += peek(g, w, h, px, py);
+      s += peek(from, w, h, px, py);
     }
     out[y * W + x] = s / (n * n);
   }
