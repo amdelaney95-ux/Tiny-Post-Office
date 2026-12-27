@@ -1,0 +1,18 @@
+{
+  "id": "/Tiny-Post-Office/",
+  "name": "Tiny Post Office",
+  "short_name": "Tiny Post Office",
+  "description": "A writing game played on paper: write it in the boxes, show the card, and the mail truck delivers.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#5cc0ee",
+  "theme_color": "#5cc0ee",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
