@@ -22,65 +22,65 @@ s_u,u,,"letter sound, from Sleigh Sounds. short u",sounds/s_u.mp3,approved,,
 s_v,v,,"letter sound, from Sleigh Sounds.",sounds/s_v.mp3,approved,,
 s_w,w,,"letter sound, from Sleigh Sounds.",sounds/s_w.mp3,approved,,
 s_z,z,,"letter sound, from Sleigh Sounds.",sounds/s_z.mp3,approved,,
-s_y,y,yuh,"letter sound, very short. Needed before y can join the game",sounds/s_y.mp3,recorded,t2,-18.95
+s_y,y,yuh,"letter sound, very short. Needed before y can join the game",sounds/s_y.mp3,approved,t2,-18.95
 praise_2,You got it!,,from Sleigh Sounds,sounds/praise_2.mp3,approved,,
 praise_3,Awesome!,,from Sleigh Sounds,sounds/praise_3.mp3,approved,,
 praise_4,That's right!,,from Sleigh Sounds,sounds/praise_4.mp3,approved,,
 praise_5,Super job!,,from Sleigh Sounds,sounds/praise_5.mp3,approved,,
-w_map,map,,"one word, natural",sounds/w_map.mp3,recorded,t1,-18.95
-w_mop,mop,,"one word, natural",sounds/w_mop.mp3,recorded,t2,-19.00
-w_mat,mat,,"one word, natural",sounds/w_mat.mp3,recorded,t1,-18.95
+w_map,map,,"one word, natural",sounds/w_map.mp3,approved,t1,-18.95
+w_mop,mop,,"one word, natural",sounds/w_mop.mp3,approved,t2,-19.00
+w_mat,mat,,"one word, natural",sounds/w_mat.mp3,approved,t1,-18.95
 w_pan,pan,,"one word, natural, from Sleigh Sounds",sounds/w_pan.mp3,approved,,
-w_pot,pot,,"one word, natural",sounds/w_pot.mp3,recorded,t1,-19.00
-w_top,top,,"one word, natural",sounds/w_top.mp3,recorded,t1,-19.05
-w_tom,Tom,,"one word, natural",sounds/w_tom.mp3,recorded,t2,-19.05
-w_can,can,,"one word, natural",sounds/w_can.mp3,recorded,t1,-18.95
-w_nap,nap,,"one word, natural",sounds/w_nap.mp3,recorded,t1,-18.98
-w_on,on,,"one word, natural",sounds/w_on.mp3,recorded,t1,-19.00
-w_a,a,uh,"the word a, said ""uh""",sounds/w_a.mp3,recorded,t2,-18.95
-w_nan,Nan,,"one word, natural",sounds/w_nan.mp3,recorded,t1,-18.95
-w_got,got,,"one word, natural",sounds/w_got.mp3,recorded,t4,-19.00
-w_hot,hot,,"one word, natural",sounds/w_hot.mp3,recorded,t1,-18.96
-w_pop,Pop,,"one word, natural",sounds/w_pop.mp3,recorded,t2,-19.05
-w_nat,Nat,,"one word, natural",sounds/w_nat.mp3,recorded,t2,-18.95
-w_red,red,,"one word, natural",sounds/w_red.mp3,recorded,t1,-19.00
-w_i,I,,the word I,sounds/w_i.mp3,recorded,t1,-19.05
-w_am,am,,"one word, natural",sounds/w_am.mp3,recorded,t2,-18.99
-w_tap,Tap,,"one word, natural",sounds/w_tap.mp3,recorded,t1,-18.98
-ask_map,Ahoy! Captain Tom needs a map!,,cheerful request,sounds/ask_map.mp3,recorded,t1,-19.01
-ask_mop,Splash! Pop needs a mop!,,cheerful request,sounds/ask_mop.mp3,recorded,t1,-18.96
-ask_mat,Pam wants to tumble. She needs a mat!,,cheerful request,sounds/ask_mat.mp3,recorded,t1,-19.00
-ask_pan,Nan has an egg. She needs a pan!,,cheerful request,sounds/ask_pan.mp3,recorded,t1,-18.98
-ask_pot,Nan is making soup. She needs a pot!,,cheerful request,sounds/ask_pot.mp3,recorded,t1,-19.02
-ask_top,Nat wants to play. He needs a top!,,cheerful request,sounds/ask_top.mp3,recorded,t1,-18.99
-note_n1,Tom can nap on a mat.,,"whole sentence, slow and clear",sounds/note_n1.mp3,recorded,t1,-18.99
-note_n2,Nan got a hot pan.,,"whole sentence, slow and clear",sounds/note_n2.mp3,recorded,t1,-19.00
-note_n3,Pop can mop.,,"whole sentence, slow and clear",sounds/note_n3.mp3,recorded,t1,-18.98
-note_n4,Nat got a red top.,,"whole sentence, slow and clear",sounds/note_n4.mp3,recorded,t1,-19.02
-note_n5,I nap.,,"whole sentence, slow and clear",sounds/note_n5.mp3,recorded,t2,-18.98
-note_n6,I mop.,,"whole sentence, slow and clear",sounds/note_n6.mp3,recorded,t2,-19.00
-note_n7,I am Tom.,,"whole sentence, slow and clear",sounds/note_n7.mp3,recorded,t2,-19.03
-note_n8,Tap a pot.,,"whole sentence, slow and clear",sounds/note_n8.mp3,recorded,t1,-19.02
-note_n9,I am on top.,,"whole sentence, slow and clear",sounds/note_n9.mp3,recorded,t6,-19.00
-note_n10,Nap on a mat.,,"whole sentence, slow and clear",sounds/note_n10.mp3,recorded,t1,-18.97
-say_welcome,"Good morning, postmaster! Who needs mail?",,,sounds/say_welcome.mp3,recorded,t1,-18.99
-say_stamps,I need three stamps! Tap a box to hear its sound.,,,sounds/say_stamps.mp3,recorded,t1,-19.02
-say_tapbox,Tap a box to hear its sound.,,,sounds/say_tapbox.mp3,recorded,t1,-19.02
-say_write,Write one letter in each box.,,,sounds/say_write.mp3,recorded,t1,-19.01
-say_writenote,"Listen, then write my note!",,,sounds/say_writenote.mp3,recorded,t1,-19.01
-say_finish,Help me finish this note!,,,sounds/say_finish.mp3,recorded,t1,-18.96
-say_mailbox,"All done? Tap the mailbox, and show me your card.",,,sounds/say_mailbox.mp3,recorded,t1,-19.00
-say_corners,Show me all four corners.,,,sounds/say_corners.mp3,recorded,t1,-19.00
-say_still,Hold it still!,,,sounds/say_still.mp3,recorded,t1,-19.03
-say_gotit,Got it!,,,sounds/say_gotit.mp3,recorded,t1,-19.05
-say_wrongcard,That's the other card. I need this one.,,,sounds/say_wrongcard.mp3,recorded,t1,-19.02
-say_empty,This box is empty.,,,sounds/say_empty.mp3,recorded,t1,-19.01
-say_again,Let's try this box again.,,,sounds/say_again.mp3,recorded,t1,-18.99
-say_flip,Flip it around!,,,sounds/say_flip.mp3,recorded,t1,-19.04
-say_big,That's the big letter. Try the little one.,,,sounds/say_big.mp3,recorded,t1,-18.98
-say_ask,I can't quite tell. Does your letter say this?,,,sounds/say_ask.mp3,recorded,t1,-19.00
-say_watch,Watch me write it. Then you copy it.,,,sounds/say_watch.mp3,recorded,t1,-19.00
-say_grownup,Show your card to a grown-up.,,,sounds/say_grownup.mp3,recorded,t1,-18.99
-say_deliver,Special delivery!,,,sounds/say_deliver.mp3,recorded,t1,-19.03
-say_newstamp,New stamps for your book!,,,sounds/say_newstamp.mp3,recorded,t1,-18.99
-say_book,This is your stamp book.,,,sounds/say_book.mp3,recorded,t1,-19.01
+w_pot,pot,,"one word, natural",sounds/w_pot.mp3,approved,t1,-19.00
+w_top,top,,"one word, natural",sounds/w_top.mp3,approved,t1,-19.05
+w_tom,Tom,,"one word, natural",sounds/w_tom.mp3,approved,t2,-19.05
+w_can,can,,"one word, natural",sounds/w_can.mp3,approved,t1,-18.95
+w_nap,nap,,"one word, natural",sounds/w_nap.mp3,approved,t1,-18.98
+w_on,on,,"one word, natural",sounds/w_on.mp3,approved,t1,-19.00
+w_a,a,uh,"the word a, said ""uh""",sounds/w_a.mp3,approved,t2,-18.95
+w_nan,Nan,,"one word, natural",sounds/w_nan.mp3,approved,t1,-18.95
+w_got,got,,"one word, natural",sounds/w_got.mp3,approved,t4,-19.00
+w_hot,hot,,"one word, natural",sounds/w_hot.mp3,approved,t1,-18.96
+w_pop,Pop,,"one word, natural",sounds/w_pop.mp3,approved,t2,-19.05
+w_nat,Nat,,"one word, natural",sounds/w_nat.mp3,approved,t2,-18.95
+w_red,red,,"one word, natural",sounds/w_red.mp3,approved,t1,-19.00
+w_i,I,,the word I,sounds/w_i.mp3,approved,t1,-19.05
+w_am,am,,"one word, natural",sounds/w_am.mp3,approved,t2,-18.99
+w_tap,Tap,,"one word, natural",sounds/w_tap.mp3,approved,t1,-18.98
+ask_map,Ahoy! Captain Tom needs a map!,,cheerful request,sounds/ask_map.mp3,approved,t1,-19.01
+ask_mop,Splash! Pop needs a mop!,,cheerful request,sounds/ask_mop.mp3,approved,t1,-18.96
+ask_mat,Pam wants to tumble. She needs a mat!,,cheerful request,sounds/ask_mat.mp3,approved,t1,-19.00
+ask_pan,Nan has an egg. She needs a pan!,,cheerful request,sounds/ask_pan.mp3,approved,t1,-18.98
+ask_pot,Nan is making soup. She needs a pot!,,cheerful request,sounds/ask_pot.mp3,approved,t1,-19.02
+ask_top,Nat wants to play. He needs a top!,,cheerful request,sounds/ask_top.mp3,approved,t1,-18.99
+note_n1,Tom can nap on a mat.,,"whole sentence, slow and clear",sounds/note_n1.mp3,approved,t1,-18.99
+note_n2,Nan got a hot pan.,,"whole sentence, slow and clear",sounds/note_n2.mp3,approved,t1,-19.00
+note_n3,Pop can mop.,,"whole sentence, slow and clear",sounds/note_n3.mp3,approved,t1,-18.98
+note_n4,Nat got a red top.,,"whole sentence, slow and clear",sounds/note_n4.mp3,approved,t1,-19.02
+note_n5,I nap.,,"whole sentence, slow and clear",sounds/note_n5.mp3,approved,t2,-18.98
+note_n6,I mop.,,"whole sentence, slow and clear",sounds/note_n6.mp3,approved,t2,-19.00
+note_n7,I am Tom.,,"whole sentence, slow and clear",sounds/note_n7.mp3,approved,t2,-19.03
+note_n8,Tap a pot.,,"whole sentence, slow and clear",sounds/note_n8.mp3,approved,t1,-19.02
+note_n9,I am on top.,,"whole sentence, slow and clear",sounds/note_n9.mp3,approved,t6,-19.00
+note_n10,Nap on a mat.,,"whole sentence, slow and clear",sounds/note_n10.mp3,approved,t1,-18.97
+say_welcome,"Good morning, postmaster! Who needs mail?",,,sounds/approved/say_welcome.mp3,approved,t2,-19.01
+say_stamps,I need three stamps! Tap a box to hear its sound.,,,sounds/say_stamps.mp3,approved,t1,-19.02
+say_tapbox,Tap a box to hear its sound.,,,sounds/say_tapbox.mp3,approved,t1,-19.02
+say_write,Write one letter in each box.,,,sounds/say_write.mp3,approved,t1,-19.01
+say_writenote,"Listen, then write my note!",,,sounds/approved/say_writenote.mp3,approved,t4,-19.00
+say_finish,Help me finish this note!,,,sounds/say_finish.mp3,approved,t1,-18.96
+say_mailbox,"All done? Tap the mailbox, and show me your card.",,,sounds/say_mailbox.mp3,approved,t1,-19.00
+say_corners,Show me all four corners.,,,sounds/say_corners.mp3,approved,t1,-19.00
+say_still,Hold it still!,,,sounds/say_still.mp3,approved,t1,-19.03
+say_gotit,Got it!,,,sounds/say_gotit.mp3,approved,t1,-19.05
+say_wrongcard,That's the other card. I need this one.,,,sounds/say_wrongcard.mp3,approved,t1,-19.02
+say_empty,This box is empty.,,,sounds/say_empty.mp3,approved,t1,-19.01
+say_again,Let's try this box again.,,,sounds/say_again.mp3,approved,t1,-18.99
+say_flip,Flip it around!,,,sounds/say_flip.mp3,approved,t1,-19.04
+say_big,That's the big letter. Try the little one.,,,sounds/say_big.mp3,approved,t1,-18.98
+say_ask,I can't quite tell. Does your letter say this?,,,sounds/say_ask.mp3,approved,t1,-19.00
+say_watch,Watch me write it. Then you copy it.,,,sounds/say_watch.mp3,approved,t1,-19.00
+say_grownup,Show your card to a grown-up.,,,sounds/say_grownup.mp3,approved,t1,-18.99
+say_deliver,Special delivery!,,,sounds/say_deliver.mp3,approved,t1,-19.03
+say_newstamp,New stamps for your book!,,,sounds/say_newstamp.mp3,approved,t1,-18.99
+say_book,This is your stamp book.,,,sounds/say_book.mp3,approved,t1,-19.01

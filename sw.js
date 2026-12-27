@@ -2,7 +2,7 @@
    network first, falling back to the saved copy after 4 seconds or when offline. Only this game's
    own saved copies are ever deleted, because every game on this site shares one browser storage.
    FILES is written by tools/list_files.mjs. Raise VERSION when files change. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'tiny-post-office-app-' + VERSION;
 const FILES = [
   './Tiny-Post-Office-cards.pdf',
@@ -14,6 +14,8 @@ const FILES = [
   './manifest.webmanifest',
   './nunito-400.woff2',
   './nunito-700.woff2',
+  './sounds/approved/say_welcome.mp3',
+  './sounds/approved/say_writenote.mp3',
   './sounds/ask_map.mp3',
   './sounds/ask_mat.mp3',
   './sounds/ask_mop.mp3',
