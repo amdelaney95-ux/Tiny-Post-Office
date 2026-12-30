@@ -1,7 +1,7 @@
 // The town: who wants what, the mail truck, and the stamp book.
 import { $, $$, make, icon, paintInk, shuffle } from './ui.js';
 import { town, HOMES, thing } from './art.js';
-import { WORDS, NOTES, LINES, clipsFor, LETTERS, FIRST } from './mail.js';
+import { WORDS, NOTES, LINES, clipsFor, LETTERS, FIRST, threeLetters } from './mail.js';
 import { print, lesson, line as layout } from './letters.js';
 import { say, hush, fx, wait } from './sound.js';
 import { settings, saveSettings, progress, saveProgress } from './store.js';
@@ -15,7 +15,7 @@ const playable = () => settings.letters.filter(c => clipsFor(c).length);
 export function plan() {
   const p = progress, W = Object.keys(WORDS), w = W.find(k => !p.things[k]) ?? W[p.turn % W.length], who = WORDS[w].who;
   const list = settings.wholeNotes ? NOTES.filter(n => !n.blank) : NOTES, fewest = Math.min(...list.map(n => p.notes[n.id] || 0)), n = list.find(q => (p.notes[q.id] || 0) === fewest && q.who !== who) ?? list.find(q => q.who !== who);
-  const need = c => (p.stamps[c] || 0) * 2 - ((p.stats[c]?.other || 0) + (p.stats[c]?.flip || 0) + (p.stats[c]?.helped || 0)), letters = shuffle(playable()).sort((a, b) => need(a) - need(b)).slice(0, 3);
+  const need = c => (p.stamps[c] || 0) * 2 - ((p.stats[c]?.other || 0) + (p.stats[c]?.flip || 0) + (p.stats[c]?.helped || 0)), letters = threeLetters(shuffle(playable()).sort((a, b) => need(a) - need(b)));
   const free = ['nat', 'nan', 'pam', 'pop', 'tom'].filter(k => k !== who && k !== n.who);
   wishes = [{ kind: 'word', word: w, who }, { kind: 'note', note: n, who: n.who }, ...(letters.length === 3 ? [{ kind: 'letters', letters, who: free[p.turn % free.length] }] : [])];
 }

@@ -5,6 +5,17 @@ export const FIRST = LETTERS.slice(0, 6);
 export const CLIP = { c: ['s_k'], x: ['s_k', 's_s'], q: ['s_k', 's_w'] };
 export const clipsFor = (ch, last = false) => ch === 'p' && last ? ['s_p_end'] : CLIP[ch] ?? ['s_' + ch];
 
+// Three stamps are three separate letters, so together they must never look like a word. (By chance they once spelled "tom".)
+const VOWELS = 'aeiou', SAME = { c: 'k', q: 'k', k: 'k', x: 'k' };                      // c, k, q and x start with the same sound
+const SPELLS = new Set('two who pro spa ska the she sky fly dry cry fry try ply why shy spy sly pry sty wry thy flu flo ski gnu bro bra tri tru tho thu tre rye bye dye lye stu std sti lsd wtf fck'.split(' '));
+/** Takes letters in the order they are needed and returns three: one vowel at most, always last, and no two that sound alike. */
+export function threeLetters(order) {
+  const got = []; for (const c of order) { if (got.length === 3) break; if (VOWELS.includes(c) && got.some(g => VOWELS.includes(g)) || got.some(g => SAME[c] && SAME[g])) continue; got.push(c); }
+  for (const c of order) if (got.length < 3 && !got.includes(c)) got.push(c);       // too few to be choosy
+  got.sort((a, b) => VOWELS.includes(a) - VOWELS.includes(b)); if (SPELLS.has(got.join(''))) [got[0], got[1]] = [got[1], got[0]];
+  return got;
+}
+
 export const FOLK = {
   tom: { name: 'Captain Tom' }, pop: { name: 'Pop' }, pam: { name: 'Pam' }, nan: { name: 'Nan' }, nat: { name: 'Nat' },
 };

@@ -56,6 +56,8 @@ const THINGS = {
   stamp: '<path d="M16 8h68v84H16z" fill="#e4573d"/><g fill="#e4573d">'+[...Array(8)].map((_, i) => `<circle cx="${20.5 + i * 8.45}" cy="8" r="3"/><circle cx="${20.5 + i * 8.45}" cy="92" r="3"/>`).join('')+[...Array(10)].map((_, i) => `<circle cx="16" cy="${12.5 + i * 8.35}" r="3"/><circle cx="84" cy="${12.5 + i * 8.35}" r="3"/>`).join('')+'</g><rect x="22" y="15" width="56" height="70" fill="#fff"/><rect x="26" y="19" width="48" height="62" fill="#bfe3f5"/><path d="M26 64q12-14 24-3t24-6v26H26z" fill="#74c865"/><circle cx="60" cy="34" r="7.5" fill="#ffd35c"/>',
   note: '<path d="M6 24H94V86H6Z" fill="#fffaf0"/><path d="M6 24L50 60L94 24" fill="none" stroke="#d8c9a8" stroke-width="4"/><path d="M6 86L38 52M94 86L62 52" stroke="#d8c9a8" stroke-width="4"/><path d="M50 67c-7-7-14-10-14-17a7 7 0 0 1 14-3a7 7 0 0 1 14 3c0 7-7 10-14 17z" fill="#e4573d"/>',
 };
+/** A stamp with room for a letter. */
+export const letterStamp = letter => `<svg viewBox="0 0 100 100" class="thing">${THINGS.stamp.slice(0, THINGS.stamp.indexOf('<rect x="26"'))}<rect x="26" y="19" width="48" height="62" fill="#e6f4fb"/></svg>${letter}`;
 export const thing = (id, size = 100, standing = false) => standing
   ? `<g transform="translate(${-size / 2} ${-size}) scale(${size / 100})">${THINGS[id]}</g>` : `<svg viewBox="0 0 100 100" class="thing">${THINGS[id]}</svg>`;
 

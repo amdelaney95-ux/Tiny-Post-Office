@@ -1,7 +1,7 @@
 // One request, from "I need a map!" to a card the tablet is happy with. He can't lose:
 // every request ends in a delivery, and after two misses the letter is shown to copy.
 import { $, $$, make, icon, paintCrop, paintInk } from './ui.js';
-import { folk, thing } from './art.js';
+import { folk, thing, letterStamp } from './art.js';
 import { CARDS } from './cards.js';
 import { boxesFor, WORDS, LINES } from './mail.js';
 import { print, lesson } from './letters.js';
@@ -24,7 +24,7 @@ export function deliver(req) {
   const job = boxesFor(req), card = CARDS[job.card], who = req.who, need = job.need.map(n => ({ ...n, state: 'todo', misses: 0, helped: false, data: null })); let looks = 0, busy = false;
   const xs = card.boxes.map(b => b.x), X0 = Math.min(...xs) - .3, W = Math.max(...card.boxes.map(b => b.x + b.w)) + .3 - X0, Y0 = Math.min(...card.boxes.map(b => b.y)) - .42, H = Math.max(...card.boxes.map(b => b.y + b.h)) + .25 - Y0;
   const pct = (v, all) => (v / all * 100).toFixed(3) + '%', blank = req.kind === 'note' && req.note.blank;
-  const picture = req.kind === 'word' ? `<div class="wish">${thing(req.word)}</div>` : req.kind === 'letters' ? `<div class="wish stamps">${thing('stamp')}${thing('stamp')}${thing('stamp')}</div>`
+  const picture = req.kind === 'word' ? `<div class="wish">${thing(req.word)}</div>` : req.kind === 'letters' ? `<div class="wish stamps">${req.letters.map((c, i) => `<span data-stamp="${i}">${settings.showLetters ? letterStamp(print(c)) : thing('stamp')}</span>`).join('')}</div>`
     : blank ? `<div class="strip">${print(req.note.text.replace(blank, '_'.repeat(blank.length)), { cls: 'sentence' })}</div>` : `<div class="wish note">${thing('note')}</div>`;
   return new Promise(resolve => {
     const el = make(`<section class="desk on-${job.card} is-${req.kind}">
@@ -38,13 +38,15 @@ export function deliver(req) {
     </section>`);
     document.body.append(el);
     const boxes = need.map((_, i) => $(`.box[data-n="${i}"]`, el)), leave = r => { hush(); el.classList.add('gone'); setTimeout(() => el.remove(), 260); resolve(r); };
-    const glow = (i, on) => boxes[i].classList.toggle('playing', on);
-    async function sound(i) { boxes.forEach((_, k) => glow(k, k === i)); fx.tap(); await say(soundOf(need[i])); glow(i, false); }
+    const stamps = $$('[data-stamp]', el), glow = (i, on) => { boxes[i].classList.toggle('playing', on); stamps[i]?.classList.toggle('playing', on); };
+    async function sound(i) { boxes.forEach((_, k) => glow(k, k === i)); fx.tap(); const heard = await say(soundOf(need[i])); glow(i, false); return heard; }
     async function ask(first) {
       const parts = req.kind === 'letters' ? [line('stamps')] : req.kind === 'word' ? [{ id: 'ask_' + req.word, text: WORDS[req.word].ask }] : blank ? [line('finish'), 200, { id: 'note_' + req.note.id, text: req.note.text }, 350, word(blank)] : [line('writenote'), 200, { id: 'note_' + req.note.id, text: req.note.text }];
       const done = await say(parts); if (done && first && req.kind !== 'letters') { await say(req.kind === 'word' || blank ? [250, line('tapbox')] : [200, line('write')]); }
+      if (done && first && req.kind === 'letters') for (let i = 0; i < need.length; i++) { if (!await say(500) || !await sound(i)) break; }     // one at a time, stamp and box together
     }
     boxes.forEach((b, i) => { b.onclick = () => sound(i); });
+    stamps.forEach((s, i) => { s.onclick = e => { e.stopPropagation(); sound(i); }; });                  // each stamp is its own letter and plays its own sound
     $$('.wordtab', el).forEach(b => { b.onclick = async () => { b.classList.add('playing'); await say(word(job.words[b.dataset.w])); b.classList.remove('playing'); }; });
     $('.caller', el).onclick = $('.bubble', el).onclick = () => ask(false); $('.back', el).onclick = () => leave(null);
     $('.mailbox', el).onclick = async () => { if (busy) return; busy = true; hush(); fx.pop(); try { await check(); } finally { busy = false; } };

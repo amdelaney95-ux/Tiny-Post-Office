@@ -5,7 +5,7 @@ const KEY = 'tiny-post-office:';
 const read = (k, d) => { try { return JSON.parse(localStorage.getItem(KEY + k)) ?? d; } catch { return d; } };
 const write = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch { /* private window: play on without saving */ } };
 
-export const settings = { reader: 'camera', capitals: 'either', letters: [...FIRST], grow: true, keep: false, facing: 'environment', tuned: false, wholeNotes: false, ...read('settings', {}) };
+export const settings = { reader: 'camera', capitals: 'either', letters: [...FIRST], grow: true, keep: false, facing: 'environment', tuned: false, wholeNotes: false, showLetters: true, ...read('settings', {}) };
 export const saveSettings = patch => { Object.assign(settings, patch); write('settings', settings); };
 
 const fresh = (id, name, color) => ({ id, name, color });
